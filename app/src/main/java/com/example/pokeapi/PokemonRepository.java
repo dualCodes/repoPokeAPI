@@ -28,6 +28,10 @@ public class PokemonRepository {
         return pokemonDao.getUserPokemons(userId);
     }
 
+    public LiveData<Integer> getUserTotalPower(int userId) {
+        return pokemonDao.getUserTotalPower(userId);
+    }
+
     public Call<PokemonDetailResponse> getPokemonFromApi(int id) {
         return RetrofitClient.getService().getPokemon(id);
     }
@@ -35,7 +39,7 @@ public class PokemonRepository {
     public boolean canCatch(int userId, int wildPower) {
         int count = pokemonDao.getUserPokemonCount(userId);
         if (count == 0) return true;
-        int totalPower = pokemonDao.getUserTotalPower(userId);
+        int totalPower = pokemonDao.getUserTotalPowerSync(userId);
         return totalPower > wildPower;
     }
 

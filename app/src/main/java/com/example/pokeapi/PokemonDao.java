@@ -14,8 +14,11 @@ public interface PokemonDao {
     @Query("SELECT * FROM pokemons WHERE userId = :userId")
     LiveData<List<PokemonEntity>> getUserPokemons(int userId);
 
-    @Query("SELECT SUM(baseStat) FROM pokemons WHERE userId = :userId")
-    int getUserTotalPower(int userId);
+    @Query("SELECT COALESCE(SUM(baseStat), 0) FROM pokemons WHERE userId = :userId")
+    LiveData<Integer> getUserTotalPower(int userId);
+
+    @Query("SELECT COALESCE(SUM(baseStat), 0) FROM pokemons WHERE userId = :userId")
+    int getUserTotalPowerSync(int userId);
 
     @Query("SELECT COUNT(*) FROM pokemons WHERE userId = :userId")
     int getUserPokemonCount(int userId);

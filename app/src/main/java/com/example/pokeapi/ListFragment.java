@@ -38,5 +38,9 @@ public class ListFragment extends Fragment {
         );
 
         viewModel.getUserPokemons(MainActivity.CURRENT_USER_ID).observe(getViewLifecycleOwner(), adapter::setList);
+
+        viewModel.getTotalPower(MainActivity.CURRENT_USER_ID).observe(getViewLifecycleOwner(), power ->
+                binding.tvTotalPower.setText("PODER TOTAL: " + power)
+        );
     }
 }

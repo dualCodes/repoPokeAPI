@@ -25,6 +25,10 @@ public class PokemonViewModel extends AndroidViewModel {
         return repository.getUserPokemons(userId);
     }
 
+    public LiveData<Integer> getTotalPower(int userId) {
+        return repository.getUserTotalPower(userId);
+    }
+
     public void searchRandomPokemon() {
         int randomId = new Random().nextInt(150) + 1;
         repository.getPokemonFromApi(randomId).enqueue(new Callback<PokemonDetailResponse>() {
@@ -58,13 +62,12 @@ public class PokemonViewModel extends AndroidViewModel {
                 return;
             }
 
-            int power = 0;
-            if (pokemon.stats != null && !pokemon.stats.isEmpty()) {
-                power = pokemon.stats.get(0).base_stat;
-            }
+            int power = (pokemon.stats != null && !pokemon.stats.isEmpty()) ? pokemon.stats.get(0).base_stat : 0;
+            String img = (pokemon.sprites != null) ? pokemon.sprites.front_default : "";
+            String type = (pokemon.types != null && !pokemon.types.isEmpty()) ? pokemon.types.get(0).type.name : "Normal";
 
             if (repository.canCatch(userId, power)) {
-                repository.catchPokemon(new PokemonEntity(pokemon.id, pokemon.name, power, userId));
+                repository.catchPokemon(new PokemonEntity(pokemon.id, pokemon.name, power, type, img, userId));
                 captureStatus.postValue("SUCCESS");
             } else {
                 captureStatus.postValue("No tienes suficiente poder");

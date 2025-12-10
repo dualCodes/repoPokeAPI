@@ -4,6 +4,7 @@ import android.view.LayoutInflater;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import com.bumptech.glide.Glide;
 import com.example.pokeapi.databinding.ItemPokemonBinding;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +37,14 @@ public class PokemonAdapter extends RecyclerView.Adapter<PokemonAdapter.ViewHold
         PokemonEntity p = list.get(position);
         holder.binding.tvName.setText(p.name);
         holder.binding.tvPower.setText("Poder: " + p.baseStat);
+        holder.binding.tvType.setText(p.type);
+
+        Glide.with(holder.itemView.getContext())
+                .load(p.imageUrl)
+                .centerCrop()
+                .placeholder(android.R.drawable.ic_menu_gallery)
+                .into(holder.binding.imgItem);
+
         holder.itemView.setOnClickListener(v -> listener.onClick(p));
     }
 
